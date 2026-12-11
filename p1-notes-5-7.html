@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#edf6f0">
+<meta name="robots" content="noindex">
+<title>小一常識・第5–7課筆記練習</title>
+<style>
+:root { color-scheme: light; --ink:#203e35; --green:#17664f; --muted:#567065; --line:#c8dcd0; --paper:#fff; font-family:"PingFang TC","Microsoft JhengHei",sans-serif; color:var(--ink); background:#edf6f0; }
+* { box-sizing:border-box; } [hidden] { display:none!important; }
+body { margin:0; } main { max-width:1000px; margin:auto; padding:24px; }
+button { font:inherit; color:inherit; background:#fff; border:1.5px solid var(--line); border-radius:14px; min-height:50px; padding:10px 17px; font-weight:700; cursor:pointer; touch-action:manipulation; }
+button:hover { border-color:var(--green); } button:focus-visible { outline:3px solid #aa6500; outline-offset:3px; }
+button:disabled { opacity:.5; cursor:default; } h1,h2,h3,p { margin:0; }
+h1 { font-size:clamp(1.8rem,4vw,2.5rem); letter-spacing:.04em; } h2 { font-size:1.25rem; }
+.kicker { font-weight:800; font-size:.85rem; letter-spacing:.12em; color:var(--green); margin-bottom:5px; }
+.topbar,.toolbar,.nav-buttons,.status,.result-actions { display:flex; align-items:center; gap:10px; justify-content:space-between; flex-wrap:wrap; }
+.topbar { margin-bottom:22px; } .subtle { color:var(--muted); font-size:1rem; line-height:1.7; }
+.panel { background:var(--paper); padding:clamp(18px,3vw,30px); border:1px solid var(--line); border-radius:25px; box-shadow:0 8px 24px #203e3509; }
+.welcome { padding-bottom:22px; } .welcome h2 { font-size:1.6rem; margin-bottom:8px; }
+.topic-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+.topic { display:flex; text-align:left; align-items:center; gap:14px; padding:22px; min-height:108px; border-radius:20px; }
+.topic strong { display:block; font-size:1.35rem; margin-bottom:4px; } .topic small { font-size:.95rem; color:var(--muted); }
+.topic .icon { font-size:2.3rem; width:48px; text-align:center; }
+.topic.mixed { grid-column:1/-1; background:var(--green); color:white; } .topic.mixed small { color:#e3f1e8; }
+.instructions { display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:18px; color:var(--muted); line-height:1.6; }
+.instructions span { white-space:nowrap; }
+.small-button { min-height:44px; font-size:.95rem; padding:7px 12px; background:transparent; }
+.primary { background:var(--green); color:white; border-color:var(--green); }
+.pill { font-size:.85rem; padding:5px 10px; border-radius:50px; background:#edf6f0; }
+.progress { height:7px; width:100%; background:#e6eee9; margin:14px 0 12px; border-radius:10px; overflow:hidden; }
+.progress span { display:block; height:100%; width:0; background:var(--green); transition:width .15s; }
+.steps { display:grid; grid-template-columns:repeat(10,1fr); gap:6px; }
+.step { padding:0; min-height:45px; border-radius:10px; } .step.done { background:#e8f4ed; }
+.step[aria-current] { background:var(--green); color:white; }
+.question-title { margin:22px 0 12px; font-size:clamp(1.3rem,2.8vw,1.65rem); line-height:1.8; font-weight:700; overflow-wrap:anywhere; }
+.question-layout { display:grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap:22px; align-items:start; }
+.question-layout.no-image { grid-template-columns:1fr; }
+.picture { background:#fafbf8; border:1px solid #e4eade; border-radius:16px; padding:10px; text-align:center; }
+.picture img { display:block; max-width:100%; max-height:310px; width:auto; height:auto; margin:auto; border-radius:8px; }
+.picture button { margin-top:6px; min-height:38px; padding:4px 12px; font-size:.9rem; }
+.choices { display:grid; gap:9px; } .choice { text-align:left; font-size:1.15rem; line-height:1.6; padding:11px 15px; }
+.choice[aria-pressed="true"] { background:#fff0cf; border-color:#a66907; color:#67400b; }
+.choice .marker { display:inline-flex; width:25px; height:25px; border:1.5px solid #8aa497; border-radius:50%; align-items:center; justify-content:center; margin-right:9px; font-size:.9rem; }
+.choice[aria-pressed="true"] .marker { background:#926012; color:#fff; border-color:#926012; }
+.word-bank { background:#f4f8f3; padding:13px; border-radius:15px; } .word-bank h3 { font-size:.95rem; margin-bottom:9px; }
+.words { display:flex; flex-wrap:wrap; gap:9px; } .word { font-size:1.2rem; min-width:70px; }
+.blank { display:inline-block; min-width:3.7em; min-height:46px; padding:0 6px; margin:2px 4px; vertical-align:baseline; font-size:inherit; line-height:1.5; border:2px dashed #6c8d80; border-radius:9px; color:#496b5e; }
+.blank.filled { border-style:solid; background:#edf6f0; } .blank[aria-pressed="true"] { background:#fff0cf; border-color:#a66907; color:#67400b; }
+.blank:disabled { opacity:1; color:var(--green); border-style:solid; }
+.feedback { color:var(--muted); min-height:1.7em; line-height:1.6; margin:15px 0 0; }
+.toolbar { margin-top:18px; } .nav-buttons { justify-content:flex-start; }
+.order-list { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:13px; padding:12px; background:#edf6f0; border-radius:14px; min-height:59px; align-items:center; }
+.order-token { font-size:1.05rem; background:white; border:1px solid var(--line); border-radius:8px; padding:7px 10px; }
+.order-actions { display:flex; gap:8px; margin-top:12px; }
+.score { font-size:clamp(2rem,6vw,3.5rem); color:var(--green); font-weight:800; margin:8px 0; }
+.review-list { display:grid; gap:10px; margin:18px 0; } .review-card { background:#f5f8f4; border:1px solid #dce6dc; border-radius:13px; padding:14px; }
+.review-card strong { display:block; margin-bottom:5px; } .review-card p { line-height:1.7; }
+.review-card .my-answer { color:#80501b; margin-top:5px; }
+.result-actions { justify-content:flex-start; }
+dialog { padding:16px; max-width:calc(100vw - 24px); max-height:95vh; border:1px solid var(--line); border-radius:18px; }
+dialog::backdrop { background:#14332999; } dialog img { display:block; max-width:100%; max-height:77vh; margin:12px auto 0; }
+footer { margin-top:20px; color:var(--muted); font-size:.85rem; text-align:center; line-height:1.6; }
+@media(max-width:650px) { main { padding:16px; } .question-layout { grid-template-columns:1fr; gap:14px; } .picture img { max-height:215px; } .topic { padding:16px; min-height:100px; gap:7px; } .topic strong { font-size:1.12rem; } .topic .icon { font-size:1.8rem; width:34px; } .steps { grid-template-columns:repeat(5,1fr); } }
+@media(prefers-reduced-motion:reduce) { * { transition:none!important; } }
+
+.notes-entry { display:block; width:100%; margin:0 0 15px; background:#f0f5fc; color:#294b74; border-color:#c7d6eb; font-size:1.2rem; }
+.note-topic { margin-top:16px; border:1px solid var(--line); border-radius:16px; padding:16px 20px; background:#fbfdfb; }
+.note-topic > summary { font-size:1.35rem; font-weight:800; cursor:pointer; min-height:45px; line-height:1.7; }
+.note-topic h3 { margin:18px 0 8px; font-size:1.15rem; }
+.note-topic li,.note-topic p { font-size:1.1rem; line-height:1.9; }
+.note-topic ul { padding-left:1.4em; margin:8px 0; }
+.note-topic li { margin-bottom:6px; }
+.note-topic .vocab { padding:10px 15px; background:#e9f4ec; border-radius:12px; font-size:1.3rem; font-weight:700; }
+.sequence { padding-left:1.6em; background:#f1f5fc; border-radius:12px; padding-top:10px; padding-bottom:10px; }
+.reading { margin:18px 0; padding:12px; border:1px solid var(--line); border-radius:12px; }
+.reading summary { font-weight:700; cursor:pointer; min-height:30px; }
+.reading p { padding-top:8px; color:var(--muted); }
+.topic:last-child { grid-column:1/-1; }
+</style>
+</head>
+<body>
+<main>
+  <header class="topbar">
+    <div><p class="kicker">小一常識 · 第 5 至 7 課</p><h1>筆記溫習小花園</h1></div>
+    <button id="home-button" class="small-button" hidden>選課題</button>
+  </header>
+  <section id="home" class="panel" aria-labelledby="welcome-title">
+    <div class="welcome"><h2 id="welcome-title" tabindex="-1">今天想溫習甚麼？</h2><p class="subtle">每輪 10 題，慢慢想，再點選答案。</p></div>
+    <button id="notes-button" class="notes-entry">先看重點筆記</button><div id="topics" class="topic-grid"></div>
+    <div class="instructions"><span>① 選課題</span><span>② 點選作答</span><span>③ 做完交卷</span><span>④ 重做錯題</span></div>
+  </section>
+  <section id="notes" class="panel" hidden aria-labelledby="notes-title"><div class="status"><h2 id="notes-title" tabindex="-1">重點筆記</h2><button id="notes-home" class="small-button">返回課題</button></div><p class="subtle">按課題標題展開，讀完可以直接練習。</p><div id="notes-content"></div></section><section id="practice" class="panel" hidden aria-labelledby="question-number">
+    <div class="status"><h2 id="question-number" tabindex="-1"></h2><span id="topic-label" class="pill"></span><span id="progress-label" class="subtle"></span></div>
+    <div class="progress" role="progressbar" aria-label="已完成題數" aria-valuemin="0" aria-valuemax="10" id="progress"><span id="progress-fill"></span></div>
+    <nav id="steps" class="steps" aria-label="跳到指定題目"></nav>
+    <p id="prompt" class="question-title"></p>
+    <div id="question-layout" class="question-layout">
+      <div id="picture" class="picture" hidden><img id="question-image" alt=""><button id="zoom-button" type="button">放大圖片</button></div>
+      <div id="answer-area"></div>
+    </div>
+    <p id="feedback" class="feedback" role="status"></p>
+    <div class="toolbar"><div class="nav-buttons"><button id="previous">上一題</button><button id="next">下一題</button></div><button id="submit" class="primary">交卷</button><button id="restart" class="small-button">重新開始</button></div>
+  </section>
+  <section id="results" class="panel" hidden aria-labelledby="result-title">
+    <h2 id="result-title" tabindex="-1">這一輪的成果</h2><p id="score" class="score"></p><p id="result-text" class="subtle"></p>
+    <div id="review-list" class="review-list"></div>
+    <div class="result-actions"><button id="retry" class="primary">只重做錯題</button><button id="again">再抽 10 題</button><button id="choose-topic">選其他課題</button></div>
+  </section>
+  <footer>按提供的第5–7課筆記整理及改編 · 重新開始會清空本輪答案</footer>
+</main>
+<dialog id="image-dialog" aria-label="放大題目圖片"><button id="close-image">關閉圖片</button><img id="large-image" alt=""></dialog>
+<script>
+
+const topics = [
+  { id: 'gender', name: '男和女', icon: '🤝', color: '#fff0e3' },
+  { id: 'growth', name: '我的改變', icon: '🌱', color: '#eaf1fc' },
+  { id: 'health', name: '健康成長好習慣', icon: '☀', color: '#e8f4ed' }
+];
+
+const notes = [
+  {
+    topic: 'gender',
+    words: ['性格', '喜好', '呼救', '衣物'],
+    reading: ['私隱', '接觸', '侵犯', '騷擾', '拉扯', '痛楚', '弄傷', '感覺', '討厭', '陌生人', '觸摸', '大聲呼救', '秘密', '膽小', '害羞', '堅強', '勇敢', '文靜', '樂於探索', '取笑', '愛惜', '接納', '尊重', '遊戲'],
+    sections: [
+      { title: '性格和喜好', points: ['男孩和女孩的性格和喜好可以相同，也可以不同。', '性格不能只按男女來區分，要接納和尊重別人。'] },
+      { title: '保護自己', points: ['穿上適當的衣物，保護私隱部位，不隨便讓人看見或觸摸。', '拉扯別人的頭髮是沒有禮貌的行為。', '遇到壞的接觸，立刻避開，勇敢說「不」，並大聲呼救。', '逃到安全和人多的地方，告訴可以信任的人。'] }
+    ]
+  },
+  {
+    topic: 'growth',
+    words: ['乳齒', '恆齒', '比較', '接受'],
+    reading: ['嬰兒期', '兒童期', '青春期', '外貌', '體型', '階段', '脫落', '懶惰', '依賴', '忙碌', '勇於承認', '嘗試補救', '懂得', '分享', '照顧自己', '關心家人', '幫忙', '做家務', '遇到困難'],
+    sections: [
+      { title: '成長次序', sequence: ['嬰兒期', '兒童期', '青春期', '成年期', '老年期'], points: ['這份筆記的排序題列出以上五個階段。'] },
+      { title: '牙齒和成長速度', points: ['長大時，乳齒會脫落，長出恆齒。', '成人的恆齒比小孩的乳齒多。', '每個人成長的速度不一樣，要接受自己，不要與別人比較。'] },
+      { title: '學會照顧自己和別人', points: ['自己能做的事，學着自己做，避免凡事依賴父母。', '學會分享、關心家人、幫忙做家務。', '做錯事時勇於承認，並嘗試補救。'] }
+    ]
+  },
+  {
+    topic: 'health',
+    words: ['刷牙', '睡眠', '腰背', '有益', '飲食'],
+    reading: ['健康', '習慣', '骯髒', '肚瀉', '病菌', '更換', '打噴嚏', '如廁後', '抹乾', '弄濕', '牙齦', '慢慢咀嚼', '疲倦', '頭痛', '多喝水', '靠着椅背', '挺直', '抬起', '肩膀', '擺動', '手腕', '前臂', '距離', '妥善', '口臭', '蛀牙', '彎曲', '營養不良'],
+    sections: [
+      { title: '飲食和睡眠', points: ['早睡早起，保持充足睡眠。只睡4至6小時並不足夠。', '每天定時和適量進食三餐，多吃有益的食物。', '保持良好的飲食習慣，進食時慢慢咀嚼。', '進食前要洗手，進食後要漱口。'] },
+      { title: '保持身體和衣物清潔', points: ['每天洗澡，早晚刷牙。', '如廁後洗手，定期修剪指甲。', '頭髮定時清洗和修剪。', '衣物定時換洗，注意扣好鈕扣。', '每天更換襪子，定期修剪腳趾甲。'] },
+      { title: '洗頭次序', sequence: ['弄濕頭髮', '擠出洗髮水，輕按頭皮1至2分鐘', '把頭髮沖洗乾淨', '抹乾頭髮', '梳理頭髮'], points: ['做運動後，頭髮可能變得骯髒，要注意清潔。'] },
+      { title: '基本姿勢', points: ['坐下時，腰背挺直、背部靠着椅背、雙腳平放在地上。', '站立時，頭抬起、肩膀放平、腰背挺直。', '走路時，頭抬起、肩膀放平、腰背挺直、手自然擺動。'] },
+      { title: '用電腦、背書包和拿物件', points: ['操作電腦時，眼睛距離屏幕最少50厘米。', '用電腦時，腰背挺直、背部靠着椅背、手腕平直、雙腳平放在地上。', '選用雙肩式書包，書包不要過重。', '拿地上物件時，彎曲膝蓋，上半身保持挺直。', '拿重物時，把一大袋物品分成兩個小袋盛載。'] }
+    ]
+  }
+];
+
+const bank = [];
+function add(topic, page, type, prompt, choices, answer, options = {}) {
+  bank.push({ id: `dec${bank.length + 1}`, topic, page, type, prompt, choices, answer, ...options });
+}
+function judge(topic, page, prompt, correct) {
+  add(topic, page, 'single', prompt, ['正確', '不正確'], [correct ? '正確' : '不正確']);
+}
+
+judge('gender', 1, '拉扯別人的頭髮是沒有禮貌的行為。', true);
+judge('gender', 1, '面對不友善的接觸時，我們要勇敢說「不」。', true);
+judge('gender', 1, '性格人人相同，會按男女來區別。', false);
+const genderWords = ['性格', '衣物', '喜好', '呼救'];
+add('gender', 1, 'fill', '我們要穿上適當的＿，保護私隱部位，不可以隨便讓人看見或觸摸。', genderWords, ['衣物']);
+add('gender', 1, 'fill', '男孩和女孩的＿和＿可以相同，也可以不同。', genderWords, ['性格', '喜好'], { unordered: true });
+add('gender', 1, 'fill', '當遇到壞的接觸，要立刻避開，並大聲＿。', genderWords, ['呼救']);
+add('gender', 1, 'multi', '面對不友善的接觸，我們應該怎樣做？請選出所有合適的答案。', ['大聲呼救', '裝作沒事', '逃到安全和人多的地方', '告訴可以信任的人'], ['大聲呼救', '逃到安全和人多的地方', '告訴可以信任的人']);
+add('gender', 1, 'single', '遇到不友善的接觸後，應該告訴誰？', ['可以信任的人', '完全不告訴任何人'], ['可以信任的人']);
+add('gender', 1, 'single', '遇到不友善的接觸，應該逃到甚麼地方？', ['安全和人多的地方', '沒有人能看見的角落'], ['安全和人多的地方']);
+judge('gender', 1, '我們可以隨便讓人觸摸自己的私隱部位。', false);
+judge('gender', 1, '男孩和女孩可以有相同的喜好。', true);
+add('gender', 1, 'single', '「文靜、堅強、勇敢」是描述一個人的甚麼？', ['性格', '衣物', '遊戲'], ['性格']);
+add('gender', 1, 'single', '面對別人與自己不同的性格和喜好，我們應該怎樣做？', ['接納和尊重', '取笑和排斥'], ['接納和尊重']);
+add('gender', 1, 'single', '「大聲呼救」是甚麼意思？', ['大聲求助', '大聲取笑別人', '裝作沒事'], ['大聲求助']);
+
+judge('growth', 2, '成人的恆齒比小孩的乳齒少。', false);
+judge('growth', 2, '凡事依賴爸媽，自己會變得懶惰。', true);
+judge('growth', 2, '我們長大了，要學會照顧自己和別人。', true);
+const growthWords = ['學習', '恆齒', '比較', '接受'];
+add('growth', 2, 'fill', '小孩子長大了，乳齒會脫落，長出＿。', growthWords, ['恆齒']);
+add('growth', 2, 'fill', '每個人成長的速度不一樣，我要＿自己，不要與別人＿。', growthWords, ['接受', '比較']);
+add('growth', 2, 'order', '依照這份筆記的五個成長階段，從年幼到年長依次點選。', ['成年期', '老年期', '兒童期', '嬰兒期', '青春期'], ['嬰兒期', '兒童期', '青春期', '成年期', '老年期']);
+add('growth', 2, 'single', '按照筆記的排序，最年幼的是哪個階段？', ['嬰兒期', '兒童期', '老年期'], ['嬰兒期']);
+add('growth', 2, 'single', '按照筆記的排序，最年長的是哪個階段？', ['嬰兒期', '青春期', '老年期'], ['老年期']);
+add('growth', 2, 'single', '按照筆記的排序，兒童期之後是哪個階段？', ['青春期', '嬰兒期', '老年期'], ['青春期']);
+add('growth', 2, 'single', '按照筆記的排序，青春期之後是哪個階段？', ['成年期', '兒童期', '嬰兒期'], ['成年期']);
+add('growth', 2, 'single', '按照筆記的排序，成年期之後是哪個階段？', ['老年期', '兒童期', '青春期'], ['老年期']);
+add('growth', 2, 'single', '自己能做的事，應該怎樣做？', ['學着自己做', '凡事都依賴父母'], ['學着自己做']);
+add('growth', 2, 'single', '「勇於承認」自己的錯誤後，應該怎樣做？', ['嘗試補救', '完全不理會'], ['嘗試補救']);
+add('growth', 2, 'single', '把玩具借給別人一起玩，是甚麼表現？', ['懂得分享', '凡事依賴父母'], ['懂得分享']);
+add('growth', 2, 'single', '長大了，除了照顧自己，也應該怎樣對待家人？', ['關心家人', '完全不理會家人'], ['關心家人']);
+add('growth', 2, 'single', '幫忙做家務，是哪一種表現？', ['學習照顧自己和別人', '凡事依賴父母'], ['學習照顧自己和別人']);
+
+judge('health', 3, '操作電腦時，眼睛跟屏幕距離最少30厘米就足夠。', false);
+judge('health', 3, '進食前不洗手，可能會引致肚瀉。', true);
+judge('health', 3, '小學生每天只需要4至6小時的睡眠。', false);
+const healthWords = ['刷牙', '飲食', '睡眠', '有益', '腰背'];
+add('health', 3, 'fill', '我們應該早睡早起，每天保持充足＿。', healthWords, ['睡眠']);
+add('health', 3, 'fill', '坐、立和走路時，我們要挺直＿。', healthWords, ['腰背']);
+add('health', 3, 'fill', '我們要養成良好的＿習慣，例如多吃有益的食物。', healthWords, ['飲食']);
+add('health', 3, 'fill', '每天要定時和適量進食三餐，並要多吃＿的食物。', healthWords, ['有益']);
+add('health', 3, 'fill', '早晚＿是保護牙齒的方法。', healthWords, ['刷牙']);
+add('health', 4, 'single', '做運動後，頭髮可能會變得怎樣？', ['骯髒', '特別潔淨'], ['骯髒']);
+const washSteps = ['弄濕頭髮', '擠出洗髮水，輕按頭皮1至2分鐘', '把頭髮沖洗乾淨', '抹乾頭髮', '梳理頭髮'];
+add('health', 4, 'order', '洗頭時，應按甚麼次序進行？請依次點選五個步驟。', washSteps, washSteps);
+add('health', 4, 'single', '洗頭的第一個步驟是甚麼？', ['弄濕頭髮', '抹乾頭髮', '梳理頭髮'], ['弄濕頭髮']);
+add('health', 4, 'fill', '擠出洗髮水後，輕按頭皮＿分鐘。', ['1至2', '10至20', '30至40'], ['1至2']);
+add('health', 4, 'single', '把頭髮沖洗乾淨後，下一步是甚麼？', ['抹乾頭髮', '重新擠出洗髮水', '立刻梳理仍未抹乾的頭髮'], ['抹乾頭髮']);
+add('health', 4, 'single', '洗頭和抹乾後，最後應做甚麼？', ['梳理頭髮', '弄濕頭髮', '再擠出洗髮水'], ['梳理頭髮']);
+add('health', 4, 'single', '按照筆記，應多久洗澡？', ['每天', '只在星期日', '只在很髒時'], ['每天']);
+add('health', 4, 'single', '進食後應做甚麼，保持口腔清潔？', ['漱口', '不理會', '更換襪子'], ['漱口']);
+add('health', 4, 'single', '如廁後應做甚麼？', ['洗手', '梳理頭髮', '扣鈕扣'], ['洗手']);
+add('health', 4, 'single', '要保持雙手整潔，除了洗手，還應定期做甚麼？', ['修剪指甲', '更換襪子', '抹乾頭髮'], ['修剪指甲']);
+add('health', 4, 'multi', '怎樣保持頭髮整潔？請選出所有合適的答案。', ['定時清洗', '定時修剪', '一直不洗頭', '一直不梳頭'], ['定時清洗', '定時修剪']);
+add('health', 4, 'multi', '怎樣保持衣物整齊清潔？請選出所有合適的答案。', ['定時換洗', '注意扣好鈕扣', '衣服髒了也不用換', '讓鈕扣一直鬆開'], ['定時換洗', '注意扣好鈕扣']);
+add('health', 4, 'single', '按照筆記，襪子應怎樣處理？', ['每天更換', '整星期都不用更換', '只在破了才更換'], ['每天更換']);
+add('health', 4, 'single', '怎樣保持腳部整潔？', ['定期修剪腳趾甲', '把腳趾甲留得很長', '每天穿同一雙髒襪子'], ['定期修剪腳趾甲']);
+add('health', 5, 'fill', '坐下時，背部靠着＿，雙腳＿在地上。', ['椅背', '肩膀', '平放', '擺動'], ['椅背', '平放']);
+add('health', 5, 'fill', '站立時，頭＿、肩膀放平、腰背＿。', ['抬起', '彎曲', '挺直', '低下'], ['抬起', '挺直']);
+add('health', 5, 'fill', '走路時，頭抬起，＿放平，腰背挺直，手自然＿。', ['肩膀', '椅背', '擺動', '平放'], ['肩膀', '擺動']);
+add('health', 5, 'multi', '哪些是筆記列出的良好坐姿？請選出所有合適的答案。', ['腰背挺直', '背部靠着椅背', '雙腳平放在地上', '一直彎着腰背'], ['腰背挺直', '背部靠着椅背', '雙腳平放在地上']);
+add('health', 5, 'multi', '哪些是筆記列出的良好站姿？請選出所有合適的答案。', ['頭抬起', '肩膀放平', '腰背挺直', '一直低着頭'], ['頭抬起', '肩膀放平', '腰背挺直']);
+add('health', 5, 'multi', '哪些是筆記列出的良好走路姿勢？請選出所有合適的答案。', ['頭抬起', '肩膀放平', '腰背挺直', '手自然擺動', '一直低着頭'], ['頭抬起', '肩膀放平', '腰背挺直', '手自然擺動']);
+add('health', 5, 'fill', '操作電腦時，眼睛距離屏幕最少＿厘米。', ['30', '50', '10'], ['50']);
+add('health', 5, 'fill', '操作電腦時，腰背要＿，背部靠着椅背。', ['挺直', '彎曲'], ['挺直']);
+add('health', 5, 'fill', '操作電腦時，手腕保持＿。', ['平直', '彎曲'], ['平直']);
+add('health', 5, 'single', '操作電腦時，雙腳應放在哪裏？', ['平放在地上', '放在桌面上', '一直懸空'], ['平放在地上']);
+add('health', 5, 'fill', '選取＿式書包，令脊柱保持不傾側。', ['雙肩', '單肩'], ['雙肩']);
+add('health', 5, 'fill', '書包不要＿，以免影響步行姿勢。', ['過重', '整齊'], ['過重']);
+add('health', 5, 'fill', '拿取地上物件時，＿膝蓋，同時保持上半身挺直。', ['彎曲', '鎖緊'], ['彎曲']);
+add('health', 5, 'fill', '拿取重物時，把一大袋的物品分為兩個＿盛載。', ['小袋', '大箱'], ['小袋']);
+
+const assets = {};
+
+const el = id => document.getElementById(id);
+let selectedTopic = 'all';
+let round = [];
+let visible = [];
+let position = 0;
+let activeBlank = -1;
+let wrong = [];
+let lastTopicOffset = 0;
+const previousDraws = new Map();
+
+function shuffled(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function makeButton(text, className, action) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = text;
+  button.className = className;
+  button.addEventListener('click', action);
+  return button;
+}
+
+function drawQuestions(pool, count, historyKey) {
+  const previous = previousDraws.get(historyKey) || [];
+  const fresh = shuffled(pool.filter(q => !previous.includes(q.id)));
+  const rest = shuffled(pool.filter(q => previous.includes(q.id)));
+  const picked = [...fresh, ...rest].slice(0, count);
+  previousDraws.set(historyKey, picked.map(q => q.id));
+  return picked;
+}
+
+function pickRound(topic) {
+  if (topic !== 'all') return drawQuestions(bank.filter(q => q.topic === topic), 10, topic);
+  const picked = topics.flatMap((item, index) => {
+    const relativeIndex = (index + lastTopicOffset) % topics.length;
+    return drawQuestions(bank.filter(q => q.topic === item.id), Math.floor(10 / topics.length) + (relativeIndex < 10 % topics.length ? 1 : 0), `all-${item.id}`);
+  });
+  lastTopicOffset = (lastTopicOffset + 1) % topics.length;
+  return shuffled(picked);
+}
+
+function showPanel(name) {
+  for (const id of ['home', 'notes', 'practice', 'results']) el(id).hidden = id !== name;
+  el('home-button').hidden = name === 'home';
+}
+
+function startRound(topic) {
+  selectedTopic = topic;
+  round = pickRound(topic).map((question, index) => ({
+    question,
+    number: index + 1,
+    choices: shuffled(question.choices),
+    values: question.type === 'fill' ? question.answer.map(() => '') : [],
+    locked: question.answer.map(() => false)
+  }));
+  visible = round;
+  wrong = [];
+  showPanel('practice');
+  openQuestion(0);
+}
+
+function isFilled(item) {
+  if (item.question.type === 'fill') return item.values.every(Boolean);
+  if (item.question.type === 'order') return item.values.length === item.question.answer.length;
+  return item.values.length > 0;
+}
+
+function correctSlots(item) {
+  if (!item.question.unordered) return item.question.answer.map((word, i) => word === item.values[i]);
+  const used = new Set();
+  return item.values.map(word => {
+    if (!item.question.answer.includes(word) || used.has(word)) return false;
+    used.add(word);
+    return true;
+  });
+}
+
+function isCorrect(item) {
+  if (item.question.type === 'fill') return correctSlots(item).every(Boolean);
+  const key = item.question.answer;
+  if (item.question.type === 'multi') {
+    return item.values.length === key.length && key.every(word => item.values.includes(word));
+  }
+  return item.values.length === key.length && key.every((word, i) => word === item.values[i]);
+}
+
+function openQuestion(index) {
+  position = index;
+  activeBlank = -1;
+  renderQuestion();
+  const type = visible[position].question.type;
+  el('feedback').textContent = ({ fill: '先點空格，再點詞語。', order: '按先後次序點選。點「退一步」可以修改。', multi: '可以選多項，再點一次可以取消。', single: '點一下你選的答案。' })[type];
+  el('question-number').focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function renderQuestion() {
+  const item = visible[position];
+  const q = item.question;
+  const complete = round.filter(isFilled).length;
+  el('question-number').textContent = `第 ${item.number} 題`;
+  el('topic-label').textContent = topics.find(topic => topic.id === q.topic).name;
+  el('progress-label').textContent = `已填 ${complete}／10 題`;
+  el('progress').setAttribute('aria-valuenow', complete);
+  el('progress-fill').style.width = `${complete * 10}%`;
+  el('steps').replaceChildren(...visible.map((entry, i) => {
+    const step = makeButton(entry.number, `step${isFilled(entry) ? ' done' : ''}`, () => openQuestion(i));
+    step.setAttribute('aria-label', `第 ${entry.number} 題，${isFilled(entry) ? '已填' : '未完成'}`);
+    if (i === position) step.setAttribute('aria-current', 'step');
+    return step;
+  }));
+  el('previous').disabled = position === 0;
+  el('next').disabled = position === visible.length - 1;
+  el('picture').hidden = !q.image;
+  el('question-layout').className = q.image ? 'question-layout' : 'question-layout no-image';
+  if (q.image) {
+    el('question-image').src = assets[q.image];
+    el('question-image').alt = q.alt;
+  }
+  el('prompt').replaceChildren();
+  el('answer-area').replaceChildren();
+  if (q.type === 'fill') renderFill(item);
+  else {
+    el('prompt').textContent = q.prompt;
+    if (q.type === 'order') renderOrder(item);
+    else renderChoices(item);
+  }
+}
+
+function renderFill(item) {
+  const q = item.question;
+  q.prompt.split('＿').forEach((part, i) => {
+    if (i > 0) {
+      const index = i - 1;
+      const value = item.values[index];
+      const blank = makeButton(value || '＿＿', `blank${value ? ' filled' : ''}`, () => {
+        activeBlank = index;
+        renderQuestion();
+        el('feedback').textContent = `已選第 ${i} 個空格，請點詞語。`;
+        el('answer-area').querySelector('.word').focus({ preventScroll: true });
+      });
+      blank.disabled = item.locked[index];
+      blank.setAttribute('aria-label', `第 ${i} 個空格，${value || '未填'}${blank.disabled ? '，已答對' : ''}`);
+      blank.setAttribute('aria-pressed', String(activeBlank === index));
+      el('prompt').append(blank);
+    }
+    el('prompt').append(part);
+  });
+  const box = document.createElement('div');
+  box.className = 'word-bank';
+  const title = document.createElement('h3');
+  title.textContent = '詞語框';
+  const words = document.createElement('div');
+  words.className = 'words';
+  words.append(...item.choices.map(word => makeButton(word, 'word', () => {
+    if (activeBlank < 0) {
+      el('feedback').textContent = '請先點句子中的空格。';
+      el('prompt').querySelector('.blank:not(:disabled)').focus({ preventScroll: true });
+      return;
+    }
+    const index = activeBlank;
+    item.values[index] = word;
+    activeBlank = -1;
+    renderQuestion();
+    el('feedback').textContent = `已填入「${word}」。再點空格可以修改。`;
+    el('prompt').querySelectorAll('.blank')[index].focus({ preventScroll: true });
+  })));
+  box.append(title, words);
+  el('answer-area').append(box);
+}
+
+function renderChoices(item) {
+  const multiple = item.question.type === 'multi';
+  const group = document.createElement('div');
+  group.className = 'choices';
+  group.setAttribute('role', 'group');
+  group.setAttribute('aria-label', multiple ? '可選多項的答案' : '請選一個答案');
+  group.append(...item.choices.map(word => {
+    const chosen = item.values.includes(word);
+    const choice = makeButton('', 'choice', () => {
+      if (multiple) {
+        item.values = item.values.includes(word) ? item.values.filter(value => value !== word) : [...item.values, word];
+      } else item.values = [word];
+      renderQuestion();
+      el('feedback').textContent = multiple ? `已選 ${item.values.length} 項。再點一次可以取消。` : '已選好。可以繼續下一題，也可以更改答案。';
+      el('answer-area').querySelectorAll('.choice')[item.choices.indexOf(word)].focus({ preventScroll: true });
+    });
+    const marker = document.createElement('span');
+    marker.className = 'marker';
+    marker.setAttribute('aria-hidden', 'true');
+    marker.textContent = chosen ? '✓' : '';
+    choice.append(marker, word);
+    choice.setAttribute('aria-pressed', String(chosen));
+    return choice;
+  }));
+  el('answer-area').append(group);
+}
+
+function renderOrder(item) {
+  const list = document.createElement('div');
+  list.className = 'order-list';
+  list.setAttribute('aria-label', '已排列的次序');
+  if (!item.values.length) list.textContent = '從第一項開始點選';
+  item.values.forEach((word, i) => {
+    const token = document.createElement('span');
+    token.className = 'order-token';
+    token.textContent = `${i + 1}. ${word}`;
+    list.append(token);
+  });
+  const words = document.createElement('div');
+  words.className = 'words';
+  words.append(...item.choices.map(word => {
+    const choice = makeButton(word, 'word', () => {
+      item.values.push(word);
+      renderQuestion();
+      el('feedback').textContent = `已選 ${item.values.length}／${item.question.answer.length} 項。`;
+      const next = el('answer-area').querySelector('.word:not(:disabled)') || el('next');
+      next.focus({ preventScroll: true });
+    });
+    choice.disabled = item.values.includes(word);
+    return choice;
+  }));
+  const actions = document.createElement('div');
+  actions.className = 'order-actions';
+  const undo = makeButton('退一步', 'small-button', () => { item.values.pop(); renderQuestion(); });
+  undo.disabled = item.values.length === 0;
+  actions.append(undo);
+  el('answer-area').append(list, words, actions);
+}
+
+function answerText(item) {
+  return item.values.filter(Boolean).join(item.question.type === 'order' ? ' → ' : '、') || '未填';
+}
+
+function grade() {
+  const incomplete = visible.findIndex(item => !isFilled(item));
+  if (incomplete !== -1) {
+    openQuestion(incomplete);
+    el('feedback').textContent = '這題還未完成。每題都選好答案，便可以交卷。';
+    return;
+  }
+  wrong = round.filter(item => !isCorrect(item));
+  for (const item of round) item.locked = correctSlots(item);
+  showPanel('results');
+  el('score').textContent = `${10 - wrong.length}／10 題答對`;
+  el('result-text').textContent = wrong.length ? '看看這幾題，再試一次吧。已答對的填充空格會保留。' : '這一輪全部答對了！可以再抽一輪，或選其他課題。';
+  el('retry').hidden = wrong.length === 0;
+  el('review-list').replaceChildren(...wrong.map(item => {
+    const card = document.createElement('div');
+    card.className = 'review-card';
+    const title = document.createElement('strong');
+    title.textContent = `第 ${item.number} 題 · ${topics.find(topic => topic.id === item.question.topic).name}`;
+    const prompt = document.createElement('p');
+    prompt.textContent = item.question.prompt.replaceAll('＿', '＿＿');
+    const mine = document.createElement('p');
+    mine.className = 'my-answer';
+    mine.textContent = `你選了「${answerText(item)}」`;
+    card.append(title, prompt, mine);
+    return card;
+  }));
+  el('result-title').focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function goHome() {
+  showPanel('home');
+  el('welcome-title').focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+const mixed = makeButton('', 'topic mixed', () => startRound('all'));
+const mixedIcon = document.createElement('span');
+mixedIcon.className = 'icon';
+mixedIcon.textContent = '✦';
+const mixedText = document.createElement('span');
+const mixedTitle = document.createElement('strong');
+mixedTitle.textContent = '綜合練習';
+const mixedSub = document.createElement('small');
+mixedSub.textContent = '三個課題混合，每輪 10 題';
+mixedText.append(mixedTitle, mixedSub);
+mixed.append(mixedIcon, mixedText);
+el('topics').append(mixed);
+for (const topic of topics) {
+  const button = makeButton('', 'topic', () => startRound(topic.id));
+  button.style.background = topic.color;
+  const icon = document.createElement('span');
+  icon.className = 'icon';
+  icon.textContent = topic.icon;
+  const text = document.createElement('span');
+  const title = document.createElement('strong');
+  title.textContent = topic.name;
+  const subtitle = document.createElement('small');
+  subtitle.textContent = `${bank.filter(q => q.topic === topic.id).length} 道題目，每輪抽 10 題`;
+  text.append(title, subtitle);
+  button.append(icon, text);
+  el('topics').append(button);
+}
+el('previous').addEventListener('click', () => openQuestion(position - 1));
+el('next').addEventListener('click', () => openQuestion(position + 1));
+el('submit').addEventListener('click', grade);
+el('home-button').addEventListener('click', goHome);
+el('choose-topic').addEventListener('click', goHome);
+el('restart').addEventListener('click', () => startRound(selectedTopic));
+el('again').addEventListener('click', () => startRound(selectedTopic));
+el('retry').addEventListener('click', () => {
+  for (const item of wrong) {
+    item.values = item.question.type === 'fill' ? item.values.map((word, i) => item.locked[i] ? word : '') : [];
+  }
+  visible = wrong;
+  showPanel('practice');
+  openQuestion(0);
+  el('feedback').textContent = '請重做餘下的錯題。已答對的填充空格會保留。';
+});
+el('zoom-button').addEventListener('click', () => {
+  const q = visible[position].question;
+  el('large-image').src = assets[q.image];
+  el('large-image').alt = q.alt;
+  el('image-dialog').showModal();
+});
+el('close-image').addEventListener('click', () => el('image-dialog').close());
+
+function openNotes() {
+  showPanel('notes');
+  el('notes-title').focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+for (const note of notes) {
+  const topic = topics.find(t => t.id === note.topic);
+  const details = document.createElement('details');
+  details.className = 'note-topic';
+  details.open = note.topic === 'gender';
+  const summary = document.createElement('summary');
+  summary.textContent = topic.icon + ' ' + topic.name;
+  const wordsTitle = document.createElement('h3');
+  wordsTitle.textContent = '生詞';
+  const words = document.createElement('p');
+  words.className = 'vocab';
+  words.textContent = note.words.join('　');
+  details.append(summary, wordsTitle, words);
+  for (const section of note.sections) {
+    const heading = document.createElement('h3');
+    heading.textContent = section.title;
+    details.append(heading);
+    if (section.sequence) {
+      const sequence = document.createElement('ol');
+      sequence.className = 'sequence';
+      for (const word of section.sequence) {
+        const item = document.createElement('li');
+        item.textContent = word;
+        sequence.append(item);
+      }
+      details.append(sequence);
+    }
+    const list = document.createElement('ul');
+    for (const point of section.points) {
+      const item = document.createElement('li');
+      item.textContent = point;
+      list.append(item);
+    }
+    details.append(list);
+  }
+  const reading = document.createElement('details');
+  reading.className = 'reading';
+  const readingTitle = document.createElement('summary');
+  readingTitle.textContent = '認讀詞語';
+  const readingText = document.createElement('p');
+  readingText.textContent = note.reading.join('、');
+  reading.append(readingTitle, readingText);
+  details.append(reading, makeButton('練習這一課', 'primary', () => startRound(topic.id)));
+  el('notes-content').append(details);
+}
+el('notes-button').addEventListener('click', openNotes);
+el('notes-home').addEventListener('click', goHome);
+
+</script>
+</body>
+</html>
